@@ -1,44 +1,27 @@
-# AgriPrice Intelligence
+# Data
 
-Can public price data help farmers in north-eastern Nigeria decide when to sell?
+## Raw data
+`raw/wfp_food_prices_nga.csv`: WFP Food Prices for Nigeria (World Food Programme price database).
 
-This project uses WFP retail price data for millet, rice (local) and groundnuts in Borno and Yobe states (January 2016 to October 2026) to answer two questions: do prices follow a reliable seasonal pattern, and can they be forecast 1 to 3 months ahead better than simply repeating the latest price?
+- Source: The food-price data were obtained from the World Food Programme (WFP) Nigeria - Food Prices dataset, published through the Humanitarian Data Exchange (HDX). The dataset contains retail food-price observations across Nigerian markets and is updated on a largely monthly basis.
+- Downloaded: 23 November 2026. The file contains records from January 2002 to November 2026; the notebooks use data up to October 2026 (November 2026 is only partly reported).
+- Contributor: WFP - World Food Programme. Upstream sources listed on the HDX page: FEWSNET via FAO: GIEWS, FPMA, Nigeria, SIMA - Niger, WFP.
+- File: the HDX resource "Nigeria - Food Prices" (CSV, about 10.6 MB), `wfp_food_prices_nga.csv`. The HDX page shows the time period as 15 January 2002 to 15 November 2026 and an expected update frequency of every month.
+- Checksum (SHA-256) of the file used: `63895c66a8362e138705df2fce98534d9ec63dcb8e23603a29180b3e3496c3af` . Anyone can compare it with their own copy to confirm they have the same version.
+- Version note: the HDX page shows the dataset as modified on 29 November 2026, after this file was downloaded on 23 November 2026. The results in this repository use the 23 November download.
+- Licence: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO), https://docs.humdata.org/about/data-licenses . It allows sharing and adapting the data with credit to the source and a statement of any changes. The raw file is included here under those terms.
+- Citation: World Food Programme. Nigeria - Food Prices. Humanitarian Data Exchange. https://data.humdata.org/dataset/wfp-food-prices-for-nigeria (accessed 23 November 2026).
+- Note: an earlier, incomplete copy of this data (a Hugging Face mirror, 54,883 records to November 2025) was used during exploration. All results in this repository use the file above.
 
-## Main findings
-- **Seasonality:** prices are usually highest in August (median +10% above trend for groundnuts, +7% millet, +5% rice) and lowest from October to December. The low held in every year for groundnuts and millet; the August peak held in 6 or 7 of 9 years. The pattern is consistent with FEWS NET's seasonal calendar for northern Nigeria (lean season July to September, main harvest October to December) (FEWS NET Nigeria Food Security Outlook, February 2026: https://fews.net/west-africa/nigeria/food-security-outlook/february-2026; seasonal calendar for a typical year: June 2024 outlook, https://fews.net/west-africa/nigeria/food-security-outlook/june-2024).
-- **Forecasting:** naive (the latest price) was the most accurate model overall (average error 6.9%, 11.5%, 15.1% at 1, 2, 3 months). Since mid-2023 a seasonally adjusted naive forecast was best at 2 and 3 months (MASE 0.88 and 0.89), but no model was significantly better than naive (Diebold-Mariano p between 0.085 and 0.93). SARIMA was significantly worse at 1 month.
-- **Scope:** Borno and Yobe hold 84% of WFP's retail records and, with Adamawa, are the only states reporting since mid-2023, so the project covers the north-east, not Nigeria.
-- **Uncertainty:** forecast ranges are the 10th to 90th percentile of past errors. On 2025 data the real price landed inside such ranges 66% to 73% of the time (target 80%), so they are a rough guide.
+## Processed data (created by the notebooks)
+| File | Created by | Used by |
+|---|---|---|
+| `processed/clean_monthly_prices.csv` | Notebook 2 | Notebooks 3, 4, 5 |
+| `processed/seasonal_pct.csv` | Notebook 3 | Notebook 5 |
+| `processed/forecasts_all_models.csv` | Notebook 4 | Notebook 5 |
+| `processed/model_accuracy_results.csv` | Notebook 4 | Notebook 5 |
+| `processed/significance_tests.csv` | Notebook 4 | report |
+| `processed/outlook_forecasts.csv` | Notebook 4 | Notebook 5 |
 
-## Data source
-The food-price data were obtained from the World Food Programme (WFP) Nigeria - Food Prices dataset, published through the Humanitarian Data Exchange (HDX). The dataset contains retail food-price observations across Nigerian markets and is updated on a largely monthly basis.
-
-Data source: World Food Programme. Nigeria - Food Prices. Humanitarian Data Exchange. https://data.humdata.org/dataset/wfp-food-prices-for-nigeria
-
-Licence: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO). Downloaded 23 November 2026. The processed data in this repository is derived from the WFP data (filtered, converted to NGN per kg, aggregated to monthly medians).
-## Repository structure
-```
-notebooks/   five notebooks, run in order
-data/raw/    WFP source file (see data/README.md for source and version)
-data/processed/   files created by the notebooks
-requirements.txt
-```
-
-## How to run
-Run in Google Colab (or Jupyter with the packages in `requirements.txt`). Upload the inputs listed for each notebook to the session's working folder.
-
-| # | Notebook | Input | Output | Time |
-|---|---|---|---|---|
-| 1 | `01_data_audit` | `wfp_food_prices_nga.csv` | scope decision | 1 min |
-| 2 | `02_data_preparation` | `wfp_food_prices_nga.csv` | `clean_monthly_prices.csv` | 1 min |
-| 3 | `03_exploratory_analysis` | `clean_monthly_prices.csv` | `seasonal_pct.csv` | 1 min |
-| 4 | `04_forecasting` | `clean_monthly_prices.csv` | forecasts, accuracy, tests, outlook | about 10 min (SARIMA) |
-| 5 | `05_market_intelligence` | outputs of 3 and 4 | charts and tables | 1 min |
-
-Random seeds are fixed for XGBoost (`random_state=0`); SARIMA results can differ in the last decimal between library versions.
-
-## Method summary
-Retail prices only; prices converted to NGN per kg; no records removed (none more than 3x from its state-crop-month median); monthly median across markets, at least 3 markets per month; gaps of 1 to 2 months interpolated and flagged, longer gaps left missing; interpolated months are never scored. Models are refit at every month using only past data (rolling origin, first origin January 2020) and scored with MAE, RMSE, MAPE, MASE and a Diebold-Mariano test.
-
-## Limitations
-About 700 monthly observations; the 2022 data hole (June 2022 to January 2023) falls just before the 2023 price shock; SARIMA settings and XGBoost were not tuned; coverage is limited to two states and three crops; retail market prices are not farm-gate prices.
+## Attribution and changes
+Raw data: World Food Programme, via the Humanitarian Data Exchange (CC BY-IGO). The files in `processed/` are derived from it: prices are filtered to retail records for Borno and Yobe, converted to NGN per kg, aggregated to monthly medians, and gaps of 1 to 2 months are interpolated. The analysis and any errors are the author's own; WFP and HDX do not endorse this project.
