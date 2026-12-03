@@ -1,0 +1,25 @@
+period,h,model,MASE,DM_p_value,better_than_naive
+all,1,seasonal_naive,4.75,0.0,False
+all,1,seasonal_factor,1.14,0.0,False
+all,1,sarima,1.31,0.0,False
+all,1,xgboost,1.07,0.005,False
+all,2,seasonal_naive,2.82,0.0,False
+all,2,seasonal_factor,0.94,0.749,False
+all,2,sarima,1.1,0.071,False
+all,2,xgboost,1.04,0.122,False
+all,3,seasonal_naive,2.16,0.0,False
+all,3,seasonal_factor,0.92,0.264,True
+all,3,sarima,1.06,0.317,False
+all,3,xgboost,1.03,0.269,False
+from 2023-06,1,seasonal_naive,4.94,0.0,False
+from 2023-06,1,seasonal_factor,1.05,0.325,False
+from 2023-06,1,sarima,1.23,0.013,False
+from 2023-06,1,xgboost,0.98,0.933,False
+from 2023-06,2,seasonal_naive,2.87,0.0,False
+from 2023-06,2,seasonal_factor,0.88,0.192,True
+from 2023-06,2,sarima,1.02,0.932,True
+from 2023-06,2,xgboost,0.95,0.263,True
+from 2023-06,3,seasonal_naive,2.19,0.0,False
+from 2023-06,3,seasonal_factor,0.89,0.085,True
+from 2023-06,3,sarima,1.01,0.951,True
+from 2023-06,3,xgboost,0.94,0.374,True
