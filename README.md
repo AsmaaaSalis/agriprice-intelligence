@@ -15,7 +15,7 @@ The food-price data were obtained from the World Food Programme (WFP) Nigeria - 
 
 Data source: World Food Programme. Nigeria - Food Prices. Humanitarian Data Exchange. https://data.humdata.org/dataset/wfp-food-prices-for-nigeria
 
-Licence: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO). Downloaded 23 November 2026. The processed data in this repository is derived from the WFP data (filtered, converted to NGN per kg, aggregated to monthly medians); WFP and HDX do not endorse this project. See `data/README.md`.
+Licence: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO). Downloaded 23 November 2026. The processed data in this repository is derived from the WFP data (filtered, converted to NGN per kg, aggregated to monthly medians). See `data/README.md`.
 
 ## Repository structure
 ```
@@ -42,7 +42,7 @@ Random seeds are fixed for XGBoost (`random_state=0`); SARIMA results can differ
 Retail prices only; prices converted to NGN per kg; no records removed (none more than 3x from its state-crop-month median); monthly median across markets, at least 3 markets per month; gaps of 1 to 2 months interpolated and flagged, longer gaps left missing; interpolated months are never scored. Models are refit at every month using only past data (rolling origin, first origin January 2020) and scored with MAE, RMSE, MAPE, MASE and a Diebold-Mariano test.
 
 ## Roadmap
-- **Deployable app (suggested by the mentor):** a simple web app (for example Streamlit, deployed on Streamlit Community Cloud or Hugging Face Spaces) that reads `data/processed/` and shows the seasonal price calendar, the Borno vs Yobe comparison, and the three-month outlook with its error ranges and a plain-language caution that forecasts are not guaranteed.
+- **Deployable app:** a simple web app (for example Streamlit, deployed on Streamlit Community Cloud or Hugging Face Spaces) that reads `data/processed/` and shows the seasonal price calendar, the Borno vs Yobe comparison, and the three-month outlook with its error ranges and a plain-language caution that forecasts are not guaranteed.
 - **Data refresh:** rerun Notebooks 2 to 5 when HDX publishes a new version of the dataset (monthly), and record the new download date and checksum.
 - **Better data and testing:** weekly and farm-gate prices, fuel and exchange-rate drivers, and testing with farmers and traders.
 
