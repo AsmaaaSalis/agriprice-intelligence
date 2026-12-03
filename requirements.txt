@@ -1,0 +1,7 @@
+# Tested on Google Colab. Lower bounds only; Colab's defaults satisfy them.
+pandas>=2.1        # pct_change(fill_method=None) needs 2.1+
+numpy
+matplotlib
+statsmodels>=0.14
+xgboost>=2.0
+scipy
